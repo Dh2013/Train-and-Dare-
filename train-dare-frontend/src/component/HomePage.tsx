@@ -47,29 +47,102 @@ const trustHighlights = [
   'Coaching transformationnel',
 ];
 
+const whyAcademy = [
+  {
+    icon: <RocketOutlined />,
+    title: "L'Apprentissage par l'Action (Learning-by-Doing)",
+    body: "Nous dépassons les cours magistraux passifs. Nos apprenants développent leurs compétences en résolvant des problèmes réels et en créant une valeur concrète pour leur environnement.",
+  },
+  {
+    icon: <ThunderboltOutlined />,
+    title: 'Le Déclic du Capital Psychologique',
+    body: "Entreprendre renforce l’auto-efficacité (la confiance en ses capacités), la résilience face aux obstacles, la créativité et la prise d'initiative responsable.",
+  },
+  {
+    icon: <CompassOutlined />,
+    title: 'Des Parcours Adaptés à Chaque Étape de la Vie',
+    body: "Que ce soit pour apprendre à « s'entreprendre » dès l'adolescence ou pour structurer une entreprise pérenne à l'âge adulte, nous offrons un accompagnement ciblé et méthodique.",
+  },
+  {
+    icon: <TeamOutlined />,
+    title: "L'Innovation de l'Écosystème en Triade",
+    body: "Parce que développer l'esprit d'initiative chez un jeune ne peut se faire de manière isolée, nous avons innové en créant une Triade Pédagogique reliant l'Adolescent, ses Parents et ses Enseignants. Cette synergie écosystémique garantit un ancrage durable des compétences en alignant le cadre familial et le cadre scolaire autour de la confiance et du droit à l'expérimentation.",
+  },
+];
+
+const triadSpaces = [
+  {
+    title: "Espace Ados (L'Acteur)",
+    body: "Un parcours expérientiel où l'adolescent développe son autonomie, renforce son auto-efficacité et mène des projets réels créateurs de valeur sociale, culturelle ou économique.",
+    path: '/programmes/education',
+    linkLabel: 'Explorer l’espace Ados',
+  },
+  {
+    title: 'Espace Parents (Le Levier Affectif)',
+    body: 'Un accompagnement dédié permettant aux parents d’adopter une posture de "parent-coach", afin de favoriser la résilience, l’autonomie et la gestion positive de l’échec à la maison.',
+    path: '/programmes/parent-ado',
+    linkLabel: 'Explorer l’espace Parents',
+  },
+  {
+    title: 'Espace Enseignants (Le Catalyseur Pédagogique)',
+    body: "Une formation destinée aux équipes éducatives pour adopter une posture de facilitateur et intégrer la pédagogie active de création de valeur dans leur cadre d'enseignement.",
+    path: '/programmes/enseignants',
+    linkLabel: 'Explorer l’espace Enseignants',
+  },
+];
+
+const upcomingResources = [
+  {
+    icon: <PlayCircleOutlined />,
+    type: 'Vidéo de fond (6 min)',
+    title: "Repenser l'entrepreneuriat — Analyse complète des enjeux de l'éducation entrepreneuriale.",
+    availability: 'Vidéo à venir',
+  },
+  {
+    icon: <ReadOutlined />,
+    type: 'Article à la une',
+    title: "Comment développer l'auto-efficacité chez les adolescents grâce à la création de valeur.",
+    availability: 'Article à venir',
+  },
+  {
+    icon: <CompassOutlined />,
+    type: 'Outil gratuit',
+    title: "Téléchargez notre livret de facilitation d'ateliers de créativité.",
+    availability: 'Livret à venir — téléchargement bientôt disponible',
+  },
+];
+
 const audienceCards = [
   {
-    title: 'Jeunes & adolescents',
-    subtitle: 'Éveiller l’initiative, la confiance et le sens du projet',
+    title: 'Programme Jeunes & Adolescents (12 – 25 ans)',
+    subtitle: '« S’entreprendre : Cultiver l’esprit d’initiative et les compétences de vie »',
+    introduction: 'Éveiller l’initiative, la confiance et le sens du projet',
     tone: 'youth',
+    objective: 'Révéler le potentiel des jeunes en leur apprenant à transformer leurs idées en projets concrets.',
+    skills: "Confiance en soi, tolérance à l'incertitude, esprit d'équipe, créativité active (Design Thinking & Effectuation).",
+    method: 'Pédagogie de création de valeur où le jeune devient acteur de son apprentissage et utile à sa communauté.',
     bullets: [
       'Ateliers ludiques et projets concrets',
       'Accompagnement parent-ado et espaces enseignants',
       'Leadership, créativité et autonomie',
     ],
-    ctaLabel: 'Explorer le parcours jeunesse',
+    ctaLabel: 'En savoir plus sur le programme Jeunes (Espaces Ados, Parents & Enseignants)',
     ctaPath: '/programmes/education',
   },
   {
-    title: 'Adultes & porteurs de projet',
-    subtitle: 'Passer de l’idée à une trajectoire entrepreneuriale crédible',
+    title: 'Programme Adultes & Porteurs de Projet',
+    subtitle: '« De l’Idée à l’Entreprise : Structurer et Réussir votre Projet »',
+    introduction: 'Passer de l’idée à une trajectoire entrepreneuriale crédible',
     tone: 'adult',
+    objective: "Valider une opportunité de marché, concevoir un modèle d'affaires solide et sécuriser le lancement de votre activité.",
+    skills: "Ingénierie de projet (Business Model Canvas, Lean Startup), gestion financière, marketing stratégique et droit des affaires.",
+    method: "Formation opérationnelle, ateliers de résolution de problèmes et mentorat individuel pour réduire les risques d'échec.",
     bullets: [
       'Mindset, business model et stratégie',
       'Coaching pour reconversion, structuration et passage à l’action',
       'Approche concrète, humaine et orientée résultats',
     ],
-    ctaLabel: 'Découvrir la formation adultes',
+    ctaLabel: 'Découvrir nos formations pour Adultes',
     ctaPath: '/programmes/formation',
   },
 ];
@@ -125,11 +198,11 @@ const academyValues = [
   },
 ];
 
-const partnerLogos = [
-  { initials: 'EDU', name: 'Écoles partenaires', meta: 'Ateliers & projets' },
+const collaborationFields = [
+  { initials: 'EDU', name: 'Écoles', meta: 'Ateliers & projets' },
   { initials: 'INST', name: 'Institutions éducatives', meta: 'Programmes jeunesse' },
   { initials: 'ASSO', name: 'Associations jeunesse', meta: 'Impact local' },
-  { initials: 'ENT', name: 'Entreprises engagées', meta: 'Mentorat & terrain' },
+  { initials: 'ENT', name: 'Entreprises', meta: 'Mentorat & terrain' },
   { initials: 'EXP', name: 'Experts & coachs', meta: 'Soft skills' },
   { initials: 'FORM', name: 'Centres de formation', meta: 'Parcours structurés' },
 ];
@@ -158,23 +231,7 @@ const coachingTracks = [
   },
 ];
 
-const testimonials = [
-  {
-    quote:
-      'Train & Dare Academy crée un cadre rare : ambitieux, concret et profondément humain.',
-    author: 'Accompagnement adultes',
-  },
-  {
-    quote:
-      'Les jeunes n’écoutent pas un discours abstrait. Ici, ils vivent une expérience qui leur donne envie d’oser.',
-    author: 'Parcours jeunesse',
-  },
-  {
-    quote:
-      'La force de l’approche vient du mélange entre posture mentale, méthode pédagogique et vision entrepreneuriale.',
-    author: 'Partenaires & familles',
-  },
-];
+// Les témoignages seront ajoutés après réception de retours authentiques.
 
 const faqs = [
   {
@@ -329,16 +386,32 @@ const HomePage: React.FC = () => {
           >
             <motion.div className="home-hero-copy" variants={sectionVariant}>
               <Title level={1} className="home-display">
-                Une académie qui fait grandir l’audace, la vision et la capacité d’entreprendre.
+                Osez Entreprendre votre Avenir, à Tout Âge.
               </Title>
-              <Paragraph className="home-welcome hero-desc">
-                Bienvenue à Train and Dare Academy, un centre innovant d’éducation et de formation en entrepreneuriat et développement personnel.
-              </Paragraph>
               <Paragraph className="home-lead">
-                Train & Dare Academy accompagne les jeunes dans leur éveil entrepreneurial et les adultes dans la
-                concrétisation de leurs projets, avec une approche qui relie pédagogie active, PNL, neurosciences et
-                développement personnel.
+                Chez Train &amp; Dare Academy, nous façonnons les esprits entreprenants de demain et accompagnons les bâtisseurs d'aujourd'hui. De l'épanouissement personnel des jeunes à la réussite d'affaires des adultes, découvrez une pédagogie axée sur l'action et la création de valeur.
               </Paragraph>
+            </motion.div>
+
+            <motion.figure className="home-video-placeholder" variants={sectionVariant}>
+              <div className="home-video-screen">
+                <button
+                  type="button"
+                  className="home-video-play"
+                  aria-disabled="true"
+                  aria-label="Lecture indisponible : vidéo à venir"
+                  aria-describedby="home-video-status"
+                >
+                  <PlayCircleOutlined aria-hidden="true" />
+                </button>
+                <span id="home-video-status">Vidéo de présentation à venir</span>
+              </div>
+              <figcaption>
+                Repenser l'entrepreneuriat : S'entreprendre avec Train &amp; Dare Academy
+              </figcaption>
+            </motion.figure>
+
+            <motion.div className="home-hero-followup" variants={sectionVariant}>
 
               <div className="home-hero-actions">
                 <Button
@@ -347,21 +420,21 @@ const HomePage: React.FC = () => {
                   icon={<ArrowRightOutlined />}
                   iconPosition="end"
                   onClick={() => {
-                    trackEvent('cta_click', { location: 'home_hero', action: 'programmes' });
-                    scrollToSection('programmes');
+                    trackEvent('cta_click', { location: 'home_hero', action: 'education' });
+                    navigate('/programmes/education');
                   }}
                 >
-                  Découvrir les parcours
+                  Découvrir le Programme Jeunes (12-21 ans)
                 </Button>
                 <Button
                   size="large"
                   icon={<CalendarOutlined />}
                   onClick={() => {
-                    trackEvent('cta_click', { location: 'home_hero', action: 'contact' });
-                    scrollToSection('contact');
+                    trackEvent('cta_click', { location: 'home_hero', action: 'formation' });
+                    navigate('/programmes/formation');
                   }}
                 >
-                  Demander un échange
+                  Explorer les Formations Adultes
                 </Button>
               </div>
 
@@ -389,6 +462,200 @@ const HomePage: React.FC = () => {
         </div>
       </section>
 
+      <section id="pourquoi" className="home-section" aria-labelledby="home-why-title">
+        <div className="home-container">
+          <div className="home-section-head">
+            <span className="home-section-kicker">Pourquoi Train &amp; Dare Academy ?</span>
+            <Title level={2} id="home-why-title" className="home-section-title">
+              L'entrepreneuriat : Bien plus qu'un métier, une compétence de vie
+            </Title>
+          </div>
+          <div className="home-why-grid">
+            {whyAcademy.map((reason) => (
+              <article key={reason.title} className="home-method-card home-why-card">
+                <div className="home-method-icon" aria-hidden="true">{reason.icon}</div>
+                <div>
+                  <Title level={3} className="home-card-title">{reason.title}</Title>
+                  <p>{reason.body}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="programmes" className="home-section home-section--soft">
+        <div className="home-container">
+          <div className="home-section-head">
+            <span className="home-section-kicker">Nos deux parcours phares</span>
+            <Title level={2} className="home-section-title">
+              Un programme sur-mesure selon vos ambitions
+            </Title>
+            <Paragraph className="home-section-text home-section-text--center">
+              Deux univers d’accompagnement, un même niveau d’exigence.
+            </Paragraph>
+            <Paragraph className="home-section-text home-section-text--center">
+              La marque parle avec clarté aux jeunes, aux familles, aux enseignants, aux adultes et aux porteurs de projet,
+              sans perdre en cohérence ni en crédibilité.
+            </Paragraph>
+          </div>
+
+          <div className="home-audience-grid home-pathways">
+            {audienceCards.map((card) => (
+              <motion.article
+                key={card.title}
+                className={`home-audience-card home-audience-card--${card.tone} home-pathway-card`}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-80px' }}
+                transition={{ duration: 0.55 }}
+              >
+                <div className="home-audience-eyebrow">
+                  {card.tone === 'youth' ? 'Éducation entrepreneuriale' : 'Formation entrepreneuriale'}
+                </div>
+                <div className="home-pathway-layout">
+                  <div>
+                    <Title level={3} className="home-pathway-title">{card.title}</Title>
+                    <Paragraph className="home-pathway-subtitle">{card.subtitle}</Paragraph>
+                    <p>{card.introduction}</p>
+                    <ul className="home-audience-list">
+                      {card.bullets.map((item) => <li key={item}>{item}</li>)}
+                    </ul>
+                  </div>
+                  <dl className="home-pathway-details">
+                    <div><dt>L'objectif :</dt><dd>{card.objective}</dd></div>
+                    <div><dt>Les compétences clés :</dt><dd>{card.skills}</dd></div>
+                    <div><dt>La méthode :</dt><dd>{card.method}</dd></div>
+                  </dl>
+                </div>
+                {card.tone === 'youth' && (
+                  <div className="home-triad">
+                    <h4 className="home-triad-title">L'Écosystème en Triade (Accompagnement Global)</h4>
+                    <p>
+                      Pour faciliter l'acquisition des compétences et ancrer un esprit entrepreneurial durable chez les jeunes, le programme s'appuie sur trois espaces interconnectés :
+                    </p>
+                    <div className="home-triad-grid">
+                      {triadSpaces.map((space) => (
+                        <article key={space.title} className="home-triad-card">
+                          <h5>{space.title}</h5>
+                          <p>{space.body}</p>
+                          <Button type="link" onClick={() => navigate(space.path)}>{space.linkLabel}</Button>
+                        </article>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                <Button type="primary" size="large" onClick={() => navigate(card.ctaPath)}>
+                  {card.ctaLabel}
+                </Button>
+              </motion.article>
+            ))}
+          </div>
+
+          <div className="home-support-strip">
+            <div className="home-support-card">
+              <TeamOutlined />
+              <div>
+                <strong>Parents & ados</strong>
+                <p>Un espace pour mieux comprendre, soutenir et orienter le potentiel des jeunes.</p>
+              </div>
+              <Button type="link" onClick={() => navigate('/programmes/parent-ado')}>
+                Voir l’espace
+              </Button>
+            </div>
+            <div className="home-support-card">
+              <ReadOutlined />
+              <div>
+                <strong>Enseignants</strong>
+                <p>Des ressources et ateliers pour intégrer l’initiative, la créativité et l’esprit de projet.</p>
+              </div>
+              <Button type="link" onClick={() => navigate('/programmes/enseignants')}>
+                Découvrir
+              </Button>
+            </div>
+            <div className="home-support-card">
+              <PlayCircleOutlined />
+              <div>
+                <strong>Inscription</strong>
+                <p>Un parcours simple pour rejoindre un programme, un accompagnement ou un workshop.</p>
+              </div>
+              <Button type="link" onClick={() => navigate('/inscription')}>
+                Commencer
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="vision-pedagogique" className="home-section" aria-labelledby="home-vision-title">
+        <div className="home-container home-vision-panel">
+          <div className="home-section-head">
+            <span className="home-section-kicker">Notre vision pédagogique</span>
+            <Title level={2} id="home-vision-title" className="home-section-title">
+              L'entrepreneuriat n'est pas un don inné : c'est une discipline qui s'apprend
+            </Title>
+          </div>
+          <blockquote className="home-founder-quote home-vision-quote">
+            « On ne naît pas entrepreneur, on le devient par l'action réfléchie et l'expérience du terrain. »
+          </blockquote>
+          <div className="home-vision-copy">
+            <Paragraph className="home-section-text">
+              Nous faisons le pont entre l'esprit d'entreprendre (l'attitude proactive utile toute la vie) et l'esprit d'entreprise (la maîtrise des outils de gestion).
+            </Paragraph>
+            <Paragraph className="home-section-text">
+              Nos programmes s'appuient sur les recherches scientifiques les plus avancées en éducation entrepreneuriale pour vous offrir un cadre sécurisant, stimulant et bienveillant.
+            </Paragraph>
+          </div>
+        </div>
+      </section>
+
+      <section id="ressources" className="home-section home-section--soft" aria-labelledby="home-resources-title">
+        <div className="home-container">
+          <div className="home-section-head">
+            <span className="home-section-kicker">Ressources &amp; actualités</span>
+            <Title level={2} id="home-resources-title" className="home-section-title">
+              Explorez l'univers de l'Éducation Entrepreneuriale
+            </Title>
+            <Paragraph className="home-section-text">Aperçu du Blog &amp; Espace Médias</Paragraph>
+          </div>
+          <div className="home-resource-grid">
+            {upcomingResources.map((resource) => (
+              <article className="home-support-card home-resource-card" key={resource.title}>
+                <div className="home-resource-media" aria-hidden="true">{resource.icon}</div>
+                <span className="home-mini-kicker">{resource.type}</span>
+                <Title level={3} className="home-card-title">{resource.title}</Title>
+                <p className="home-resource-status">{resource.availability}</p>
+              </article>
+            ))}
+          </div>
+          <div className="home-resource-actions">
+            <Button type="primary" size="large" onClick={() => navigate('/blog')}>
+              Accéder à notre Blog &amp; Ressources
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      <section id="temoignages" className="home-section home-section--dark">
+        <div className="home-container">
+          <div className="home-section-head">
+            <span className="home-section-kicker home-section-kicker--light">Témoignages &amp; impact</span>
+            <Title level={2} className="home-section-title home-section-title--light">
+              Ce que nos apprenants et partenaires disent de nous
+            </Title>
+          </div>
+
+          <div className="home-testimonial-card home-testimonial-empty">
+            <TeamOutlined aria-hidden="true" />
+            <Title level={3}>Les témoignages arrivent bientôt</Title>
+            <p>
+              Cet espace accueillera les retours d’expérience de nos apprenants et partenaires.
+              Aucun témoignage n’est publié pour le moment.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section id="apropos" className="home-section">
         <div className="home-container">
           <motion.div
@@ -408,6 +675,17 @@ const HomePage: React.FC = () => {
               <Title level={2} className="home-section-title">
                 Oser apprendre. Oser grandir. Oser construire son avenir.
               </Title>
+              <Paragraph className="home-welcome">
+                Bienvenue à Train and Dare Academy, un centre innovant d’éducation et de formation en entrepreneuriat et développement personnel.
+              </Paragraph>
+              <Paragraph className="home-section-text">
+                Une académie qui fait grandir l’audace, la vision et la capacité d’entreprendre.
+              </Paragraph>
+              <Paragraph className="home-section-text">
+                Train &amp; Dare Academy accompagne les jeunes dans leur éveil entrepreneurial et les adultes dans la
+                concrétisation de leurs projets, avec une approche qui relie pédagogie active, PNL, neurosciences et
+                développement personnel.
+              </Paragraph>
               <Paragraph className="home-section-text">
                 Train&amp;Dare Academy est une académie dédiée au développement personnel, professionnel
                 et entrepreneurial des adolescents, des jeunes et de toute personne souhaitant révéler son
@@ -577,6 +855,14 @@ const HomePage: React.FC = () => {
                   <Paragraph className="home-section-text">
                     Notre objectif est d’aider chaque jeune à apprendre, oser, créer et réussir.
                   </Paragraph>
+                  <div className="home-hero-actions">
+                    <Button type="primary" onClick={() => scrollToSection('programmes')}>
+                      Découvrir les parcours
+                    </Button>
+                    <Button icon={<CalendarOutlined />} onClick={() => scrollToSection('contact')}>
+                      Demander un échange
+                    </Button>
+                  </div>
                 </div>
               </div>
 
@@ -597,27 +883,27 @@ const HomePage: React.FC = () => {
 
               <div className="home-partner-panel">
                 <div className="home-partner-head">
-                  <span className="home-mini-kicker">Notre Partenaire</span>
+                  <span className="home-mini-kicker">Coopérations éducatives</span>
                   <Title level={3} className="home-founder-title home-founder-title--origin">
-                    Des collaborations construites autour de l’impact éducatif.
+                    Construire ensemble l’impact éducatif.
                   </Title>
                 </div>
                 <Paragraph className="home-section-text">
-                  Train&amp;Dare Academy s’entoure de partenaires éducatifs, institutionnels et professionnels
-                  qui partagent la même ambition : accompagner les jeunes vers plus de confiance, de créativité
-                  et d’autonomie.
+                  Vous représentez une structure éducative, une institution ou une entreprise ?
+                  Construisons des collaborations pour accompagner les jeunes vers plus de confiance,
+                  de créativité et d’autonomie.
                 </Paragraph>
                 <Paragraph className="home-section-text">
-                  Ensemble, nous construisons des ateliers, programmes et projets adaptés aux besoins réels des
+                  Échangeons sur les ateliers, programmes et projets adaptés aux besoins réels des
                   apprenants, avec une approche sérieuse, humaine et orientée résultats.
                 </Paragraph>
-                <div className="home-partner-marquee" aria-label="Logos partenaires">
+                <div className="home-partner-marquee" aria-label="Domaines de collaboration">
                   <div className="home-partner-track">
-                    {[...partnerLogos, ...partnerLogos].map((partner, index) => (
+                    {[...collaborationFields, ...collaborationFields].map((partner, index) => (
                       <div
                         className="home-partner-logo"
                         key={`${partner.name}-${index}`}
-                        aria-hidden={index >= partnerLogos.length}
+                        aria-hidden={index >= collaborationFields.length}
                       >
                         <span>{partner.initials}</span>
                         <strong>{partner.name}</strong>
@@ -642,83 +928,6 @@ const HomePage: React.FC = () => {
               </div>
             </motion.div>
           </motion.div>
-        </div>
-      </section>
-
-      <section id="programmes" className="home-section home-section--soft">
-        <div className="home-container">
-          <div className="home-section-head">
-            <span className="home-section-kicker">Programmes</span>
-            <Title level={2} className="home-section-title">
-              Deux univers d’accompagnement, un même niveau d’exigence.
-            </Title>
-            <Paragraph className="home-section-text home-section-text--center">
-              La marque parle avec clarté aux jeunes, aux familles, aux enseignants, aux adultes et aux porteurs de projet,
-              sans perdre en cohérence ni en crédibilité.
-            </Paragraph>
-          </div>
-
-          <div className="home-audience-grid">
-            {audienceCards.map((card) => (
-              <motion.article
-                key={card.title}
-                className={`home-audience-card home-audience-card--${card.tone}`}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-80px' }}
-                transition={{ duration: 0.55 }}
-              >
-                <div className="home-audience-eyebrow">
-                  {card.tone === 'youth' ? 'Éducation entrepreneuriale' : 'Formation entrepreneuriale'}
-                </div>
-                <Title level={3} className="home-section-title">
-                  {card.title}
-                </Title>
-                <Paragraph className="home-section-text">{card.subtitle}</Paragraph>
-                <ul className="home-audience-list">
-                  {card.bullets.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-                <Button type="primary" size="large" onClick={() => navigate(card.ctaPath)}>
-                  {card.ctaLabel}
-                </Button>
-              </motion.article>
-            ))}
-          </div>
-
-          <div className="home-support-strip">
-            <div className="home-support-card">
-              <TeamOutlined />
-              <div>
-                <strong>Parents & ados</strong>
-                <p>Un espace pour mieux comprendre, soutenir et orienter le potentiel des jeunes.</p>
-              </div>
-              <Button type="link" onClick={() => navigate('/programmes/parent-ado')}>
-                Voir l’espace
-              </Button>
-            </div>
-            <div className="home-support-card">
-              <ReadOutlined />
-              <div>
-                <strong>Enseignants</strong>
-                <p>Des ressources et ateliers pour intégrer l’initiative, la créativité et l’esprit de projet.</p>
-              </div>
-              <Button type="link" onClick={() => navigate('/programmes/enseignants')}>
-                Découvrir
-              </Button>
-            </div>
-            <div className="home-support-card">
-              <PlayCircleOutlined />
-              <div>
-                <strong>Inscription</strong>
-                <p>Un parcours simple pour rejoindre un programme, un accompagnement ou un workshop.</p>
-              </div>
-              <Button type="link" onClick={() => navigate('/inscription')}>
-                Commencer
-              </Button>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -769,50 +978,6 @@ const HomePage: React.FC = () => {
                     ))}
                   </ul>
                 </motion.div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="temoignages" className="home-section home-section--dark">
-        <div className="home-container">
-          <div className="home-section-head">
-            <span className="home-section-kicker home-section-kicker--light">Crédibilité & impact</span>
-            <Title level={2} className="home-section-title home-section-title--light">
-              Un site qui inspire confiance parce qu’il rend la proposition de valeur immédiatement lisible.
-            </Title>
-          </div>
-
-          <div className="home-trust-grid">
-            <div className="home-proof-panel">
-              <div className="home-proof-stat">
-                <span>Jeunes</span>
-                <strong>12 à 25 ans</strong>
-              </div>
-              <div className="home-proof-stat">
-                <span>Adultes</span>
-                <strong>Porteurs de projet & reconversion</strong>
-              </div>
-              <div className="home-proof-stat">
-                <span>Promesse</span>
-                <strong>Oser, structurer, concrétiser</strong>
-              </div>
-            </div>
-
-            <div className="home-testimonial-grid">
-              {testimonials.map((testimonial) => (
-                <motion.blockquote
-                  key={testimonial.author}
-                  className="home-testimonial-card"
-                  initial={{ opacity: 0, y: 14 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-80px' }}
-                  transition={{ duration: 0.45 }}
-                >
-                  <p>“{testimonial.quote}”</p>
-                  <span>{testimonial.author}</span>
-                </motion.blockquote>
               ))}
             </div>
           </div>
