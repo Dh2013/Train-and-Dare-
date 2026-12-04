@@ -231,7 +231,25 @@ const coachingTracks = [
   },
 ];
 
-// Les témoignages seront ajoutés après réception de retours authentiques.
+interface TestimonialVideo {
+  id: string;
+  title: string;
+  src: string;
+  poster?: string;
+  captions?: {
+    src: string;
+    srcLang: string;
+    label: string;
+  };
+}
+
+const testimonialVideos: TestimonialVideo[] = [
+  {
+    id: 'entrepreneuriat-change-vie',
+    title: 'Ce que l’entrepreneuriat change dans une vie',
+    src: '/Video/Ce_que_l_entrepreneuriat_change_dans_une_vie.mp4',
+  },
+];
 
 const faqs = [
   {
@@ -645,14 +663,48 @@ const HomePage: React.FC = () => {
             </Title>
           </div>
 
-          <div className="home-testimonial-card home-testimonial-empty">
-            <TeamOutlined aria-hidden="true" />
-            <Title level={3}>Les témoignages arrivent bientôt</Title>
-            <p>
-              Cet espace accueillera les retours d’expérience de nos apprenants et partenaires.
-              Aucun témoignage n’est publié pour le moment.
-            </p>
-          </div>
+          {testimonialVideos.length > 0 ? (
+            <div className="home-testimonial-videos">
+              {testimonialVideos.map((video) => (
+                <article className="home-testimonial-card home-testimonial-video-card" key={video.id}>
+                  <span className="home-mini-kicker home-section-kicker--light">Témoignage vidéo</span>
+                  <Title level={3} id={`testimonial-${video.id}`} className="home-testimonial-video-title">
+                    {video.title}
+                  </Title>
+                  <video
+                    className="home-testimonial-player"
+                    controls
+                    playsInline
+                    preload="none"
+                    poster={video.poster}
+                    aria-labelledby={`testimonial-${video.id}`}
+                  >
+                    <source src={video.src} type="video/mp4" />
+                    {video.captions && (
+                      <track
+                        kind="captions"
+                        src={video.captions.src}
+                        srcLang={video.captions.srcLang}
+                        label={video.captions.label}
+                        default
+                      />
+                    )}
+                    Votre navigateur ne prend pas en charge la lecture vidéo.{' '}
+                    <a href={video.src}>Ouvrir la vidéo au format MP4</a>.
+                  </video>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <div className="home-testimonial-card home-testimonial-empty">
+              <TeamOutlined aria-hidden="true" />
+              <Title level={3}>Les témoignages arrivent bientôt</Title>
+              <p>
+                Cet espace accueillera les retours d’expérience de nos apprenants et partenaires.
+                Aucun témoignage n’est publié pour le moment.
+              </p>
+            </div>
+          )}
         </div>
       </section>
 

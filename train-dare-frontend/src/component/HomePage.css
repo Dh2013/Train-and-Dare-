@@ -1186,6 +1186,51 @@
   font-weight: 700;
 }
 
+.home-testimonial-videos {
+  display: grid;
+  gap: 28px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.home-testimonial-video-card {
+  min-width: 0;
+  padding: clamp(14px, 3vw, 28px);
+}
+
+.home-testimonial-video-card .home-mini-kicker {
+  color: #ffffff;
+}
+
+.home-testimonial-video-title.ant-typography {
+  margin: 16px 0 22px;
+  color: #ffffff;
+  font-family: 'Sora', 'Trebuchet MS', sans-serif;
+  font-size: clamp(1.2rem, 2.2vw, 1.75rem);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.home-testimonial-player {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  border-radius: 16px;
+  background: var(--home-dark);
+}
+
+.home-testimonial-player:focus-visible {
+  outline: 3px solid var(--home-gold);
+  outline-offset: 4px;
+}
+
+.home-testimonial-player a {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
 .home-faq {
   background: transparent;
 }
