@@ -1,10 +1,10 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useCallback, useRef } from 'react';
 import { Button, Menu, Layout } from 'antd';
 import { Routes, Route, useNavigate, useLocation, Navigate } from 'react-router-dom';
 import { CloseOutlined, MenuOutlined } from '@ant-design/icons';
 import './SiteLayout.css';
 
-import { SECTION_IDS, NAV_SECTION_IDS, SECTION_LABELS } from './constants/navigation';
+import { SECTION_IDS, NAV_SECTION_IDS, PAGE_PATHS, SECTION_LABELS } from './constants/navigation';
 import AdultPlusInfo from './component/AdultPlusInfo';
 import EducationPage from './component/EducationPage';
 import FormationPage from './component/FormationPage';
@@ -16,7 +16,7 @@ import ProtectedRoute from './component/ProtectedRoute';
 import EspaceParentAdo from './component/EspaceParentAdo';
 import EspaceEnseignants from './component/EspaceEnseignants';
 import InscriptionPage from './component/InscriptionPage';
-import HomePage from './component/HomePage';
+import HomePage, { AboutPage, CoachingPage, ContactPage, ProgrammesPage } from './component/HomePage';
 import SiteFooter from './component/SiteFooter';
 import LandingPage from './component/LandingPage';
 import AnalyticsTracker from './component/AnalyticsTracker';
@@ -26,24 +26,32 @@ const { Header, Content, Footer } = Layout;
 
 const HEADER_OFFSET = 64;
 
-/** Redirige vers la page d'accueil avec ancre contact (pour les liens "Contact" depuis d'autres pages). */
-function NavigateToHomeContact() {
-  return <Navigate to="/#contact" replace />;
-}
-
 /** Libellé d'une section pour le menu / footer */
 function getSectionLabel(section: string): string {
   return SECTION_LABELS[section] ?? section;
 }
 
 function getSectionHref(section: string): string {
-  return section === 'blog' ? '/blog' : section === 'accueil' ? '/' : `/#${section}`;
+  return PAGE_PATHS[section] ?? `/#${section}`;
+}
+
+function getPageSection(pathname: string) {
+  if (/^\/(adult-plus-info|inscription)(\/|$)/.test(pathname)) return 'programmes';
+  return NAV_SECTION_IDS.find((id) => {
+    const path = PAGE_PATHS[id];
+    return path && (pathname === path || pathname.startsWith(`${path}/`));
+  }) ?? 'accueil';
 }
 
 const App: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const [activeSection, setActiveSection] = useState('accueil');
+  const [homeSection, setHomeSection] = useState('accueil');
+  const activeSection = location.pathname === '/' ? homeSection : getPageSection(location.pathname);
+
+  // Les anciens favoris et liens /#section continuent d'ouvrir la bonne page.
+  const legacySection = NAV_SECTION_IDS.find((id) => location.hash === '#' + id);
+  const legacyPath = legacySection && PAGE_PATHS[legacySection];
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -69,14 +77,24 @@ const App: React.FC = () => {
     };
   }, [isMobileMenuOpen]);
 
+  useLayoutEffect(() => {
+    if (!location.hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      if (location.pathname === '/') setHomeSection('accueil');
+    } else if (location.pathname === '/' && !legacyPath) {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target) window.scrollTo({ top: target.offsetTop - HEADER_OFFSET, behavior: 'smooth' });
+    }
+  }, [location, legacyPath]);
+
   useEffect(() => {
+    if (location.pathname !== '/') return;
     const handleScroll = () => {
-      if (location.pathname !== '/') return;
       const scrollPos = window.scrollY + window.innerHeight / 3;
       for (const section of SECTION_IDS) {
         const el = document.getElementById(section);
         if (el && scrollPos >= el.offsetTop && scrollPos < el.offsetTop + el.offsetHeight) {
-          setActiveSection(section);
+          setHomeSection(section);
           break;
         }
       }
@@ -85,54 +103,10 @@ const App: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [location.pathname]);
 
-  useEffect(() => {
-    if (location.pathname === '/') return;
-    if (location.pathname.startsWith('/blog')) {
-      setActiveSection('blog');
-      return;
-    }
-    if (location.pathname.startsWith('/programmes') || location.pathname.startsWith('/adult-plus-info') || location.pathname.startsWith('/inscription')) {
-      setActiveSection('programmes');
-      return;
-    }
-    if (location.pathname.startsWith('/contact')) {
-      setActiveSection('contact');
-    }
-  }, [location.pathname]);
-
-  useEffect(() => {
-    if (location.pathname === '/' && location.hash) {
-      const targetId = location.hash.replace('#', '');
-      const el = document.getElementById(targetId);
-      if (el) window.scrollTo({ top: el.offsetTop - HEADER_OFFSET, behavior: 'smooth' });
-    }
-  }, [location.pathname, location.hash]);
-
-  useEffect(() => {
-    if (location.hash) {
-      return;
-    }
-
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-  }, [location.pathname, location.search, location.hash]);
-
-  const scrollToSection = useCallback((sectionId: string) => {
-    const el = document.getElementById(sectionId);
-    if (el) {
-      window.scrollTo({ top: el.offsetTop - HEADER_OFFSET, behavior: 'smooth' });
-    }
+  const handleNavClick = useCallback((section: string) => {
     setIsMobileMenuOpen(false);
-  }, []);
-
-  const handleNavClick = useCallback(
-    (section: string) => {
-      setIsMobileMenuOpen(false);
-      if (section === 'blog') navigate('/blog');
-      else if (location.pathname !== '/') navigate(section === 'accueil' ? '/' : `/#${section}`);
-      else scrollToSection(section);
-    },
-    [location.pathname, navigate, scrollToSection]
-  );
+    navigate(getSectionHref(section));
+  }, [navigate]);
 
   return (
     <Layout style={{ minHeight: '100vh' }}>
@@ -212,15 +186,17 @@ const App: React.FC = () => {
 
         <Content style={{ marginTop: 64 }}>
           <Routes>
-            {/* Main Home Page with all sections */}
-            <Route 
-              path="/" 
-              element={<HomePage />} 
+            <Route path="/" element={legacyPath
+              ? <Navigate to={{ pathname: legacyPath, search: location.search }} replace />
+              : <HomePage />}
             />
-            <Route path="/apropos" element={<Navigate to="/#apropos" replace />} />
+            <Route path="/apropos" element={<Navigate to={{ pathname: PAGE_PATHS.apropos, search: location.search }} replace />} />
+            <Route path={PAGE_PATHS.apropos} element={<AboutPage />} />
+            <Route path={PAGE_PATHS.programmes} element={<ProgrammesPage />} />
+            <Route path={PAGE_PATHS.coaching} element={<CoachingPage />} />
+            <Route path={PAGE_PATHS.contact} element={<ContactPage />} />
 
             {/* Separate Pages for Programs */}
-            <Route path="/programmes" element={<Navigate to="/#programmes" replace />} />
             <Route path="/programmes/education" element={<EducationPage />} />
             <Route path="/programmes/formation" element={<FormationPage />} />
             <Route path="/programmes/parent-ado" element={<EspaceParentAdo />} />
@@ -240,7 +216,6 @@ const App: React.FC = () => {
             <Route path="/login" element={<Navigate to="/administrateur" replace />} />
             <Route path="/editeur" element={<ProtectedRoute><BlogEditor /></ProtectedRoute>} />
             <Route path="/blog/admin" element={<ProtectedRoute><BlogEditor /></ProtectedRoute>} />
-            <Route path="/contact" element={<NavigateToHomeContact />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Content>

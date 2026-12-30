@@ -296,45 +296,9 @@ interface CareerFormValues {
 
 const HomePage: React.FC = () => {
   const navigate = useNavigate();
-  const [form] = Form.useForm<ContactFormValues>();
   const [careerForm] = Form.useForm<CareerFormValues>();
-  const [sending, setSending] = useState(false);
   const [careerSending, setCareerSending] = useState(false);
-  const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const [careerFeedback, setCareerFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
-
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (!element) {
-      return;
-    }
-    window.scrollTo({ top: element.offsetTop - 80, behavior: 'smooth' });
-  };
-
-  const onFinish = async (values: ContactFormValues) => {
-    setFeedback(null);
-    setSending(true);
-    try {
-      await contactApi.send(values);
-      trackConversion('contact_request', {
-        location: 'homepage_contact',
-      });
-      setFeedback({
-        type: 'success',
-        text: 'Votre message a bien été envoyé. L’équipe Train & Dare vous répondra rapidement.',
-      });
-      message.success('Message envoyé.');
-      form.resetFields();
-    } catch {
-      setFeedback({
-        type: 'error',
-        text: 'Impossible d’envoyer le message pour le moment. Merci de réessayer ou d’écrire directement par email.',
-      });
-      message.error('Échec de l’envoi du message.');
-    } finally {
-      setSending(false);
-    }
-  };
 
   const onCareerFinish = async (values: CareerFormValues) => {
     setCareerFeedback(null);
@@ -504,109 +468,6 @@ const HomePage: React.FC = () => {
         </div>
       </section>
 
-      <section id="programmes" className="home-section home-section--soft">
-        <div className="home-container">
-          <div className="home-section-head">
-            <span className="home-section-kicker">Nos deux parcours phares</span>
-            <Title level={2} className="home-section-title">
-              Un programme sur-mesure selon vos ambitions
-            </Title>
-            <Paragraph className="home-section-text home-section-text--center">
-              Deux univers d’accompagnement, un même niveau d’exigence.
-            </Paragraph>
-            <Paragraph className="home-section-text home-section-text--center">
-              La marque parle avec clarté aux jeunes, aux familles, aux enseignants, aux adultes et aux porteurs de projet,
-              sans perdre en cohérence ni en crédibilité.
-            </Paragraph>
-          </div>
-
-          <div className="home-audience-grid home-pathways">
-            {audienceCards.map((card) => (
-              <motion.article
-                key={card.title}
-                className={`home-audience-card home-audience-card--${card.tone} home-pathway-card`}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-80px' }}
-                transition={{ duration: 0.55 }}
-              >
-                <div className="home-audience-eyebrow">
-                  {card.tone === 'youth' ? 'Éducation entrepreneuriale' : 'Formation entrepreneuriale'}
-                </div>
-                <div className="home-pathway-layout">
-                  <div>
-                    <Title level={3} className="home-pathway-title">{card.title}</Title>
-                    <Paragraph className="home-pathway-subtitle">{card.subtitle}</Paragraph>
-                    <p>{card.introduction}</p>
-                    <ul className="home-audience-list">
-                      {card.bullets.map((item) => <li key={item}>{item}</li>)}
-                    </ul>
-                  </div>
-                  <dl className="home-pathway-details">
-                    <div><dt>L'objectif :</dt><dd>{card.objective}</dd></div>
-                    <div><dt>Les compétences clés :</dt><dd>{card.skills}</dd></div>
-                    <div><dt>La méthode :</dt><dd>{card.method}</dd></div>
-                  </dl>
-                </div>
-                {card.tone === 'youth' && (
-                  <div className="home-triad">
-                    <h4 className="home-triad-title">L'Écosystème en Triade (Accompagnement Global)</h4>
-                    <p>
-                      Pour faciliter l'acquisition des compétences et ancrer un esprit entrepreneurial durable chez les jeunes, le programme s'appuie sur trois espaces interconnectés :
-                    </p>
-                    <div className="home-triad-grid">
-                      {triadSpaces.map((space) => (
-                        <article key={space.title} className="home-triad-card">
-                          <h5>{space.title}</h5>
-                          <p>{space.body}</p>
-                          <Button type="link" onClick={() => navigate(space.path)}>{space.linkLabel}</Button>
-                        </article>
-                      ))}
-                    </div>
-                  </div>
-                )}
-                <Button type="primary" size="large" onClick={() => navigate(card.ctaPath)}>
-                  {card.ctaLabel}
-                </Button>
-              </motion.article>
-            ))}
-          </div>
-
-          <div className="home-support-strip">
-            <div className="home-support-card">
-              <TeamOutlined />
-              <div>
-                <strong>Parents & ados</strong>
-                <p>Un espace pour mieux comprendre, soutenir et orienter le potentiel des jeunes.</p>
-              </div>
-              <Button type="link" onClick={() => navigate('/programmes/parent-ado')}>
-                Voir l’espace
-              </Button>
-            </div>
-            <div className="home-support-card">
-              <ReadOutlined />
-              <div>
-                <strong>Enseignants</strong>
-                <p>Des ressources et ateliers pour intégrer l’initiative, la créativité et l’esprit de projet.</p>
-              </div>
-              <Button type="link" onClick={() => navigate('/programmes/enseignants')}>
-                Découvrir
-              </Button>
-            </div>
-            <div className="home-support-card">
-              <PlayCircleOutlined />
-              <div>
-                <strong>Inscription</strong>
-                <p>Un parcours simple pour rejoindre un programme, un accompagnement ou un workshop.</p>
-              </div>
-              <Button type="link" onClick={() => navigate('/inscription')}>
-                Commencer
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section id="vision-pedagogique" className="home-section" aria-labelledby="home-vision-title">
         <div className="home-container home-vision-panel">
           <div className="home-section-head">
@@ -712,6 +573,248 @@ const HomePage: React.FC = () => {
         </div>
       </section>
 
+      <section id="faq" className="home-section home-section--soft">
+        <div className="home-container">
+          <div className="home-section-head">
+            <span className="home-section-kicker">FAQ</span>
+            <Title level={2} className="home-section-title">
+              Les questions que se posent souvent les familles, partenaires et futurs participants.
+            </Title>
+          </div>
+
+          <Collapse
+            className="home-faq"
+            ghost
+            items={faqs}
+          />
+        </div>
+      </section>
+
+      <section id="carriere" className="home-section home-career">
+        <div className="home-container">
+          <div className="home-career-grid">
+            <motion.div
+              className="home-career-copy"
+              initial={{ opacity: 0, x: -18 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: '-80px' }}
+              transition={{ duration: 0.5 }}
+            >
+              <span className="home-section-kicker">Carrière</span>
+              <Title level={2} className="home-section-title">
+                Rejoindre une académie qui aide les jeunes à apprendre, oser et réussir.
+              </Title>
+              <Paragraph className="home-section-text">
+                Train&amp;Dare Academy recherche des profils engagés, pédagogues et humains pour contribuer à des
+                parcours autour du développement personnel, des soft skills, du coaching et de l’entrepreneuriat.
+              </Paragraph>
+
+              <div className="home-career-points">
+                <div>
+                  <TeamOutlined />
+                  <span>Formateurs, coachs, facilitateurs et intervenants spécialisés</span>
+                </div>
+                <div>
+                  <SafetyCertificateOutlined />
+                  <span>Une posture sérieuse, bienveillante et adaptée aux jeunes</span>
+                </div>
+                <div>
+                  <RocketOutlined />
+                  <span>Des missions orientées impact, créativité et passage à l’action</span>
+                </div>
+              </div>
+            </motion.div>
+
+            <motion.div
+              className="home-career-form-card"
+              initial={{ opacity: 0, x: 18 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: '-80px' }}
+              transition={{ duration: 0.5 }}
+            >
+              <Form form={careerForm} layout="vertical" onFinish={onCareerFinish}>
+                <Form.Item name="name" label="Nom complet" rules={[{ required: true, message: 'Votre nom est requis.' }]}>
+                  <Input size="large" placeholder="Votre nom complet" />
+                </Form.Item>
+                <Form.Item
+                  name="email"
+                  label="Email"
+                  rules={[
+                    { required: true, message: 'Votre email est requis.' },
+                    { type: 'email', message: 'Entrez un email valide.' },
+                  ]}
+                >
+                  <Input size="large" placeholder="vous@exemple.com" />
+                </Form.Item>
+                <Form.Item name="phone" label="Téléphone">
+                  <Input size="large" placeholder="+216 ..." />
+                </Form.Item>
+                <Form.Item
+                  name="profile"
+                  label="Profil / domaine"
+                  rules={[{ required: true, message: 'Indiquez votre profil ou domaine.' }]}
+                >
+                  <Input size="large" placeholder="Coach, formateur, communication, entrepreneuriat..." />
+                </Form.Item>
+                <Form.Item name="portfolio" label="Lien CV ou portfolio">
+                  <Input size="large" placeholder="Lien LinkedIn, Drive, portfolio..." />
+                </Form.Item>
+                <Form.Item
+                  name="message"
+                  label="Motivation"
+                  rules={[{ required: true, message: 'Présentez brièvement votre motivation.' }]}
+                >
+                  <TextArea
+                    rows={5}
+                    placeholder="Présentez votre expérience, vos compétences et le type de collaboration souhaité."
+                  />
+                </Form.Item>
+                <Button
+                  htmlType="submit"
+                  type="primary"
+                  size="large"
+                  icon={<SendOutlined />}
+                  loading={careerSending}
+                  block
+                >
+                  Envoyer la candidature
+                </Button>
+              </Form>
+
+              {careerFeedback && (
+                <Alert
+                  style={{ marginTop: 16 }}
+                  type={careerFeedback.type}
+                  message={careerFeedback.text}
+                  showIcon
+                />
+              )}
+            </motion.div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export function ProgrammesPage() {
+  const navigate = useNavigate();
+
+  return (
+    <div className="home-shell">
+      <Seo {...pageSeo('/programmes')} />
+      <section id="programmes" className="home-section home-section--soft">
+        <div className="home-container">
+          <div className="home-section-head">
+            <span className="home-section-kicker">Nos deux parcours phares</span>
+            <Title level={1} className="home-section-title">
+              Un programme sur-mesure selon vos ambitions
+            </Title>
+            <Paragraph className="home-section-text home-section-text--center">
+              Deux univers d’accompagnement, un même niveau d’exigence.
+            </Paragraph>
+            <Paragraph className="home-section-text home-section-text--center">
+              La marque parle avec clarté aux jeunes, aux familles, aux enseignants, aux adultes et aux porteurs de projet,
+              sans perdre en cohérence ni en crédibilité.
+            </Paragraph>
+          </div>
+
+          <div className="home-audience-grid home-pathways">
+            {audienceCards.map((card) => (
+              <motion.article
+                key={card.title}
+                className={`home-audience-card home-audience-card--${card.tone} home-pathway-card`}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-80px' }}
+                transition={{ duration: 0.55 }}
+              >
+                <div className="home-audience-eyebrow">
+                  {card.tone === 'youth' ? 'Éducation entrepreneuriale' : 'Formation entrepreneuriale'}
+                </div>
+                <div className="home-pathway-layout">
+                  <div>
+                    <Title level={3} className="home-pathway-title">{card.title}</Title>
+                    <Paragraph className="home-pathway-subtitle">{card.subtitle}</Paragraph>
+                    <p>{card.introduction}</p>
+                    <ul className="home-audience-list">
+                      {card.bullets.map((item) => <li key={item}>{item}</li>)}
+                    </ul>
+                  </div>
+                  <dl className="home-pathway-details">
+                    <div><dt>L'objectif :</dt><dd>{card.objective}</dd></div>
+                    <div><dt>Les compétences clés :</dt><dd>{card.skills}</dd></div>
+                    <div><dt>La méthode :</dt><dd>{card.method}</dd></div>
+                  </dl>
+                </div>
+                {card.tone === 'youth' && (
+                  <div className="home-triad">
+                    <h4 className="home-triad-title">L'Écosystème en Triade (Accompagnement Global)</h4>
+                    <p>
+                      Pour faciliter l'acquisition des compétences et ancrer un esprit entrepreneurial durable chez les jeunes, le programme s'appuie sur trois espaces interconnectés :
+                    </p>
+                    <div className="home-triad-grid">
+                      {triadSpaces.map((space) => (
+                        <article key={space.title} className="home-triad-card">
+                          <h5>{space.title}</h5>
+                          <p>{space.body}</p>
+                          <Button type="link" onClick={() => navigate(space.path)}>{space.linkLabel}</Button>
+                        </article>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                <Button type="primary" size="large" onClick={() => navigate(card.ctaPath)}>
+                  {card.ctaLabel}
+                </Button>
+              </motion.article>
+            ))}
+          </div>
+
+          <div className="home-support-strip">
+            <div className="home-support-card">
+              <TeamOutlined />
+              <div>
+                <strong>Parents & ados</strong>
+                <p>Un espace pour mieux comprendre, soutenir et orienter le potentiel des jeunes.</p>
+              </div>
+              <Button type="link" onClick={() => navigate('/programmes/parent-ado')}>
+                Voir l’espace
+              </Button>
+            </div>
+            <div className="home-support-card">
+              <ReadOutlined />
+              <div>
+                <strong>Enseignants</strong>
+                <p>Des ressources et ateliers pour intégrer l’initiative, la créativité et l’esprit de projet.</p>
+              </div>
+              <Button type="link" onClick={() => navigate('/programmes/enseignants')}>
+                Découvrir
+              </Button>
+            </div>
+            <div className="home-support-card">
+              <PlayCircleOutlined />
+              <div>
+                <strong>Inscription</strong>
+                <p>Un parcours simple pour rejoindre un programme, un accompagnement ou un workshop.</p>
+              </div>
+              <Button type="link" onClick={() => navigate('/inscription')}>
+                Commencer
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+export function AboutPage() {
+  const navigate = useNavigate();
+
+  return (
+    <div className="home-shell">
+      <Seo {...pageSeo('/a-propos')} />
       <section id="apropos" className="home-section">
         <div className="home-container">
           <motion.div
@@ -728,7 +831,7 @@ const HomePage: React.FC = () => {
           >
             <motion.div className="home-section-copy" variants={sectionVariant}>
               <span className="home-section-kicker">À propos</span>
-              <Title level={2} className="home-section-title">
+              <Title level={1} className="home-section-title">
                 Oser apprendre. Oser grandir. Oser construire son avenir.
               </Title>
               <Paragraph className="home-welcome">
@@ -912,10 +1015,10 @@ const HomePage: React.FC = () => {
                     Notre objectif est d’aider chaque jeune à apprendre, oser, créer et réussir.
                   </Paragraph>
                   <div className="home-hero-actions">
-                    <Button type="primary" onClick={() => scrollToSection('programmes')}>
+                    <Button type="primary" onClick={() => navigate('/programmes')}>
                       Découvrir les parcours
                     </Button>
-                    <Button icon={<CalendarOutlined />} onClick={() => scrollToSection('contact')}>
+                    <Button icon={<CalendarOutlined />} onClick={() => navigate('/contact')}>
                       Demander un échange
                     </Button>
                   </div>
@@ -986,12 +1089,19 @@ const HomePage: React.FC = () => {
           </motion.div>
         </div>
       </section>
+    </div>
+  );
+}
 
+export function CoachingPage() {
+  return (
+    <div className="home-shell">
+      <Seo {...pageSeo('/coaching')} />
       <section id="coaching" className="home-section">
         <div className="home-container">
           <div className="home-section-head">
             <span className="home-section-kicker">Méthode & coaching</span>
-            <Title level={2} className="home-section-title">
+            <Title level={1} className="home-section-title">
               Une expérience premium pensée pour transformer la posture autant que les compétences.
             </Title>
           </div>
@@ -1039,128 +1149,43 @@ const HomePage: React.FC = () => {
           </div>
         </div>
       </section>
+    </div>
+  );
+}
 
-      <section id="faq" className="home-section home-section--soft">
-        <div className="home-container">
-          <div className="home-section-head">
-            <span className="home-section-kicker">FAQ</span>
-            <Title level={2} className="home-section-title">
-              Les questions que se posent souvent les familles, partenaires et futurs participants.
-            </Title>
-          </div>
+export function ContactPage() {
+  const [form] = Form.useForm<ContactFormValues>();
+  const [sending, setSending] = useState(false);
+  const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
-          <Collapse
-            className="home-faq"
-            ghost
-            items={faqs}
-          />
-        </div>
-      </section>
+  const onFinish = async (values: ContactFormValues) => {
+    setFeedback(null);
+    setSending(true);
+    try {
+      await contactApi.send(values);
+      trackConversion('contact_request', {
+        location: 'homepage_contact',
+      });
+      setFeedback({
+        type: 'success',
+        text: 'Votre message a bien été envoyé. L’équipe Train & Dare vous répondra rapidement.',
+      });
+      message.success('Message envoyé.');
+      form.resetFields();
+    } catch {
+      setFeedback({
+        type: 'error',
+        text: 'Impossible d’envoyer le message pour le moment. Merci de réessayer ou d’écrire directement par email.',
+      });
+      message.error('Échec de l’envoi du message.');
+    } finally {
+      setSending(false);
+    }
+  };
 
-      <section id="carriere" className="home-section home-career">
-        <div className="home-container">
-          <div className="home-career-grid">
-            <motion.div
-              className="home-career-copy"
-              initial={{ opacity: 0, x: -18 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
-              transition={{ duration: 0.5 }}
-            >
-              <span className="home-section-kicker">Carrière</span>
-              <Title level={2} className="home-section-title">
-                Rejoindre une académie qui aide les jeunes à apprendre, oser et réussir.
-              </Title>
-              <Paragraph className="home-section-text">
-                Train&amp;Dare Academy recherche des profils engagés, pédagogues et humains pour contribuer à des
-                parcours autour du développement personnel, des soft skills, du coaching et de l’entrepreneuriat.
-              </Paragraph>
-
-              <div className="home-career-points">
-                <div>
-                  <TeamOutlined />
-                  <span>Formateurs, coachs, facilitateurs et intervenants spécialisés</span>
-                </div>
-                <div>
-                  <SafetyCertificateOutlined />
-                  <span>Une posture sérieuse, bienveillante et adaptée aux jeunes</span>
-                </div>
-                <div>
-                  <RocketOutlined />
-                  <span>Des missions orientées impact, créativité et passage à l’action</span>
-                </div>
-              </div>
-            </motion.div>
-
-            <motion.div
-              className="home-career-form-card"
-              initial={{ opacity: 0, x: 18 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
-              transition={{ duration: 0.5 }}
-            >
-              <Form form={careerForm} layout="vertical" onFinish={onCareerFinish}>
-                <Form.Item name="name" label="Nom complet" rules={[{ required: true, message: 'Votre nom est requis.' }]}>
-                  <Input size="large" placeholder="Votre nom complet" />
-                </Form.Item>
-                <Form.Item
-                  name="email"
-                  label="Email"
-                  rules={[
-                    { required: true, message: 'Votre email est requis.' },
-                    { type: 'email', message: 'Entrez un email valide.' },
-                  ]}
-                >
-                  <Input size="large" placeholder="vous@exemple.com" />
-                </Form.Item>
-                <Form.Item name="phone" label="Téléphone">
-                  <Input size="large" placeholder="+216 ..." />
-                </Form.Item>
-                <Form.Item
-                  name="profile"
-                  label="Profil / domaine"
-                  rules={[{ required: true, message: 'Indiquez votre profil ou domaine.' }]}
-                >
-                  <Input size="large" placeholder="Coach, formateur, communication, entrepreneuriat..." />
-                </Form.Item>
-                <Form.Item name="portfolio" label="Lien CV ou portfolio">
-                  <Input size="large" placeholder="Lien LinkedIn, Drive, portfolio..." />
-                </Form.Item>
-                <Form.Item
-                  name="message"
-                  label="Motivation"
-                  rules={[{ required: true, message: 'Présentez brièvement votre motivation.' }]}
-                >
-                  <TextArea
-                    rows={5}
-                    placeholder="Présentez votre expérience, vos compétences et le type de collaboration souhaité."
-                  />
-                </Form.Item>
-                <Button
-                  htmlType="submit"
-                  type="primary"
-                  size="large"
-                  icon={<SendOutlined />}
-                  loading={careerSending}
-                  block
-                >
-                  Envoyer la candidature
-                </Button>
-              </Form>
-
-              {careerFeedback && (
-                <Alert
-                  style={{ marginTop: 16 }}
-                  type={careerFeedback.type}
-                  message={careerFeedback.text}
-                  showIcon
-                />
-              )}
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
+  return (
+    <div className="home-shell">
+      <Seo {...pageSeo('/contact')} />
       <section id="contact" className="home-section home-contact">
         <div className="home-container">
           <div className="home-contact-grid">
@@ -1172,7 +1197,7 @@ const HomePage: React.FC = () => {
               transition={{ duration: 0.5 }}
             >
               <span className="home-section-kicker">Contact</span>
-              <Title level={2} className="home-section-title">Parlons de votre projet</Title>
+              <Title level={1} className="home-section-title">Parlons de votre projet</Title>
               <div className="home-contact-points">
                 <a className="home-contact-link" href="mailto:trainanddareacademy@gmail.com">
                   <MailOutlined />
@@ -1242,6 +1267,6 @@ const HomePage: React.FC = () => {
       </section>
     </div>
   );
-};
+}
 
 export default HomePage;

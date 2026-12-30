@@ -1,7 +1,4 @@
-/**
- * Identifiants des sections de la page d'accueil (ancres).
- * Utilisés pour le menu, le scroll et le footer.
- */
+/** Identifiants partagés entre la navigation et le footer. */
 export const SECTION_IDS = [
   'accueil',
   'apropos',
@@ -15,6 +12,16 @@ export const SECTION_IDS = [
 ] as const;
 
 export type SectionId = (typeof SECTION_IDS)[number];
+
+/** Les autres destinations restent des sections de l'accueil. */
+export const PAGE_PATHS: Record<string, string> = {
+  accueil: '/',
+  apropos: '/a-propos',
+  programmes: '/programmes',
+  coaching: '/coaching',
+  blog: '/blog',
+  contact: '/contact',
+};
 
 /** Libellés affichés dans le menu et le footer */
 export const SECTION_LABELS: Record<string, string> = {

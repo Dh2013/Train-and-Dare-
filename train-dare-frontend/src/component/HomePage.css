@@ -1251,6 +1251,12 @@
   color: var(--home-green-900) !important;
 }
 
+/* Les cartes animées des deux formulaires peuvent dépasser la page de 2 px à l'entrée. */
+.home-career,
+.home-contact {
+  overflow-x: clip;
+}
+
 .home-career {
   background:
     radial-gradient(circle at top left, rgba(255, 107, 61, 0.1), transparent 26%),

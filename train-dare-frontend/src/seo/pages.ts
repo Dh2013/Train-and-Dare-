@@ -20,6 +20,22 @@ export interface PageSeo {
 
 export const pages: Record<string, PageSeo> = {
   '/': { title: 'Entrepreneuriat, formation et coaching', description: SITE_DESCRIPTION },
+  '/a-propos': {
+    title: 'À propos de Train & Dare Academy',
+    description: 'Découvrez la mission de Train & Dare Academy, le parcours de sa fondatrice Najla Ben Haj Maouia et son approche de l’éducation entrepreneuriale.',
+  },
+  '/programmes': {
+    title: 'Programmes d’entrepreneuriat pour jeunes et adultes',
+    description: 'Explorez les ateliers pour les 13–25 ans, les espaces parents et enseignants et les formations pour adultes qui souhaitent lancer leur projet.',
+  },
+  '/coaching': {
+    title: 'Coaching pour jeunes et adultes',
+    description: 'Découvrez les séances individuelles, les ateliers collectifs et les accompagnements pour gagner en confiance, choisir une orientation ou structurer un projet.',
+  },
+  '/contact': {
+    title: 'Contact et demande d’accompagnement',
+    description: 'Contactez Train & Dare Academy pour présenter votre projet, préciser vos besoins et demander un échange sur un accompagnement sur mesure.',
+  },
   '/programmes/education': {
     title: 'Éducation entrepreneuriale pour jeunes et adolescents',
     description: 'Des ateliers pour développer la confiance, la créativité et l’esprit entrepreneurial des jeunes : projets concrets, coopération et prise de parole.',
