@@ -72,19 +72,19 @@ const whyAcademy = [
 
 const triadSpaces = [
   {
-    title: "Espace Ados (L'Acteur)",
+    title: "🟢 Espace Ados (L'Acteur)",
     body: "Un parcours expérientiel où l'adolescent développe son autonomie, renforce son auto-efficacité et mène des projets réels créateurs de valeur sociale, culturelle ou économique.",
     path: '/programmes/education',
     linkLabel: 'Explorer l’espace Ados',
   },
   {
-    title: 'Espace Parents (Le Levier Affectif)',
+    title: '🔵 Espace Parents (Le Levier Affectif)',
     body: 'Un accompagnement dédié permettant aux parents d’adopter une posture de "parent-coach", afin de favoriser la résilience, l’autonomie et la gestion positive de l’échec à la maison.',
     path: '/programmes/parent-ado',
     linkLabel: 'Explorer l’espace Parents',
   },
   {
-    title: 'Espace Enseignants (Le Catalyseur Pédagogique)',
+    title: '🟣 Espace Enseignants (Le Catalyseur Pédagogique)',
     body: "Une formation destinée aux équipes éducatives pour adopter une posture de facilitateur et intégrer la pédagogie active de création de valeur dans leur cadre d'enseignement.",
     path: '/programmes/enseignants',
     linkLabel: 'Explorer l’espace Enseignants',
@@ -114,7 +114,7 @@ const upcomingResources = [
 
 const audienceCards = [
   {
-    title: 'Programme Jeunes & Adolescents (12 – 25 ans)',
+    title: '🎓 Programme Jeunes & Adolescents (13 – 25 ans)',
     subtitle: '« S’entreprendre : Cultiver l’esprit d’initiative et les compétences de vie »',
     introduction: 'Éveiller l’initiative, la confiance et le sens du projet',
     tone: 'youth',
@@ -130,7 +130,7 @@ const audienceCards = [
     ctaPath: '/programmes/education',
   },
   {
-    title: 'Programme Adultes & Porteurs de Projet',
+    title: '💼 Programme Adultes & Porteurs de Projet',
     subtitle: '« De l’Idée à l’Entreprise : Structurer et Réussir votre Projet »',
     introduction: 'Passer de l’idée à une trajectoire entrepreneuriale crédible',
     tone: 'adult',
@@ -235,6 +235,7 @@ interface TestimonialVideo {
   id: string;
   title: string;
   src: string;
+  showPlayer?: boolean;
   poster?: string;
   captions?: {
     src: string;
@@ -248,6 +249,7 @@ const testimonialVideos: TestimonialVideo[] = [
     id: 'entrepreneuriat-change-vie',
     title: 'Ce que l’entrepreneuriat change dans une vie',
     src: '/Video/Ce_que_l_entrepreneuriat_change_dans_une_vie.mp4',
+    showPlayer: false,
   },
 ];
 
@@ -442,7 +444,7 @@ const HomePage: React.FC = () => {
                     navigate('/programmes/education');
                   }}
                 >
-                  Découvrir le Programme Jeunes (12-21 ans)
+                  Découvrir le Programme Jeunes (13–25 ans)
                 </Button>
                 <Button
                   size="large"
@@ -671,27 +673,29 @@ const HomePage: React.FC = () => {
                   <Title level={3} id={`testimonial-${video.id}`} className="home-testimonial-video-title">
                     {video.title}
                   </Title>
-                  <video
-                    className="home-testimonial-player"
-                    controls
-                    playsInline
-                    preload="none"
-                    poster={video.poster}
-                    aria-labelledby={`testimonial-${video.id}`}
-                  >
-                    <source src={video.src} type="video/mp4" />
-                    {video.captions && (
-                      <track
-                        kind="captions"
-                        src={video.captions.src}
-                        srcLang={video.captions.srcLang}
-                        label={video.captions.label}
-                        default
-                      />
-                    )}
-                    Votre navigateur ne prend pas en charge la lecture vidéo.{' '}
-                    <a href={video.src}>Ouvrir la vidéo au format MP4</a>.
-                  </video>
+                  {video.showPlayer !== false && (
+                    <video
+                      className="home-testimonial-player"
+                      controls
+                      playsInline
+                      preload="none"
+                      poster={video.poster}
+                      aria-labelledby={`testimonial-${video.id}`}
+                    >
+                      <source src={video.src} type="video/mp4" />
+                      {video.captions && (
+                        <track
+                          kind="captions"
+                          src={video.captions.src}
+                          srcLang={video.captions.srcLang}
+                          label={video.captions.label}
+                          default
+                        />
+                      )}
+                      Votre navigateur ne prend pas en charge la lecture vidéo.{' '}
+                      <a href={video.src}>Ouvrir la vidéo au format MP4</a>.
+                    </video>
+                  )}
                 </article>
               ))}
             </div>

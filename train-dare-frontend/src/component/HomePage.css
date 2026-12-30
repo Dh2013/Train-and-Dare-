@@ -1211,6 +1211,10 @@
   overflow-wrap: anywhere;
 }
 
+.home-testimonial-video-title.ant-typography:last-child {
+  margin-bottom: 0;
+}
+
 .home-testimonial-player {
   display: block;
   width: 100%;
